@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARA 3194 · Focus Mode with Fewer Distractions</title>
+<meta name="description" content="One task, big text, a calm timer — nothing else.">
+<style>:root{--bg:#2e0f1e;--a1:#f472b6;--a2:#facc15;--ink:#fdf2f8;--paper:#471a30}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--a2)}header{padding:2rem 1rem 1rem;text-align:center;background:radial-gradient(60rem 20rem at 50% -5rem,var(--paper),transparent)}
+.icon{font-size:3rem}.kicker{letter-spacing:.18em;text-transform:uppercase;color:var(--a1);font-weight:700;font-size:.8rem}
+h1{margin:.2rem 0;font-size:clamp(1.6rem,5vw,2.6rem);overflow-wrap:break-word}.tag{color:var(--a1);font-weight:600}
+main{max-width:62rem;margin:0 auto;padding:1rem;display:grid;gap:1rem}
+section{background:var(--paper);border:1px solid color-mix(in srgb,var(--a1) 35%,transparent);border-radius:1rem;padding:1rem 1.2rem;min-width:0}
+button{background:var(--a1);color:#111;border:0;border-radius:.6rem;padding:.5rem .9rem;font-weight:700;cursor:pointer;margin:.2rem}
+button:hover{filter:brightness(1.1)}button.ghost{background:transparent;color:var(--a1);border:1px solid var(--a1)}
+input,textarea,select{width:100%;padding:.55rem;border-radius:.5rem;border:1px solid var(--a2);background:var(--bg);color:var(--ink);margin:.3rem 0}
+label{display:block;margin:.4rem 0}input[type=range],input[type=number],input[type=checkbox],input[type=radio],input[type=color]{width:auto}
+.langbar{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap}.langbar button[aria-pressed=true]{outline:3px solid var(--a2)}
+.big{font-size:1.35rem;font-weight:700}.mono{font-family:ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.bar{display:block;height:1rem;background:var(--bg);border-radius:1rem;overflow:hidden;flex:1}.bar>span{display:block;height:100%;background:var(--a1)}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.row>*{min-width:0}
+.grid2{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr))}
+.card{border:1px solid color-mix(in srgb,var(--a2) 45%,transparent);border-radius:.8rem;padding:.7rem .9rem;margin:.5rem 0}
+.chip{display:inline-block;border:1px solid var(--a1);color:var(--a1);border-radius:2rem;padding:.05rem .6rem;margin:.15rem;font-size:.85rem}
+.ok{color:#4ade80}.warn{color:#fbbf24}.err{color:#f87171}
+ul.clean{list-style:none;padding:0}ul.clean li{padding:.35rem 0;border-top:1px dashed color-mix(in srgb,var(--a1) 40%,transparent)}
+table{border-collapse:collapse;max-width:100%}td,th{padding:.3rem .6rem;border:1px solid var(--a2);overflow-wrap:anywhere}
+.diff-add{background:rgba(74,222,128,.18)}.diff-del{background:rgba(248,113,113,.18)}
+footer{text-align:center;padding:1.5rem 1rem;opacity:.9}
+body[data-layout=scroll] main{max-width:44rem}body[data-layout=dashboard] main{grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr))}
+body[data-layout=casefile] section{border-left:.5rem solid var(--a1);border-radius:.3rem}
+body[data-layout=timeline] section{border-radius:0 1.5rem 0 1.5rem}
+body[data-layout=steps] section{border-top:.5rem solid var(--a2)}
+</style>
+</head>
+<body data-layout="scroll">
+<header>
+<div class="icon" aria-hidden="true">🎯 ♿</div>
+<p class="kicker">ARA 3194 · 31xx · <span id="groupName"></span></p>
+<h1 id="agentName"></h1>
+<p class="tag" id="tagline"></p>
+<nav class="langbar" aria-label="Language">
+<button data-lang="en">English</button><button data-lang="pt">Português</button><button data-lang="es">Español</button>
+</nav>
+</header>
+<main>
+<section aria-labelledby="toolTitle"><h2 id="toolTitle"></h2><p id="toolDesc"></p><div id="tool" data-tool="ara3194"></div></section>
+<section aria-labelledby="tipsTitle"><h2 id="tipsTitle"></h2><ul class="clean" id="tips"></ul></section>
+<section aria-labelledby="notesTitle"><h2 id="notesTitle"></h2><textarea id="notes" rows="4"></textarea><p id="saved" aria-live="polite"></p></section>
+</main>
+<footer><p id="privacy"></p><p><a id="hubLink" href="https://github.com/allyxzs/ara3199"></a></p></footer>
+<script id="agent-data" type="application/json">{"repo": "ara3194", "num": 3194, "ui": {"en": {"tool": "Tool", "tips": "Field tips", "notes": "My notes", "notesPh": "Write notes — saved only in this browser…", "saved": "Saved locally", "language": "Language", "privacy": "Local-first: your data, notes and language preference live only in this browser (localStorage). No account, no tracking, nothing is sent anywhere.", "hub": "Family hub"}, "pt": {"tool": "Ferramenta", "tips": "Dicas de campo", "notes": "Minhas notas", "notesPh": "Escreva notas — salvas só neste navegador…", "saved": "Salvo localmente", "language": "Idioma", "privacy": "Local-first: seus dados, notas e preferência de idioma vivem só neste navegador (localStorage). Sem conta, sem rastreamento, nada é enviado a lugar algum.", "hub": "Hub da família"}, "es": {"tool": "Herramienta", "tips": "Consejos de campo", "notes": "Mis notas", "notesPh": "Escribe notas — guardadas solo en este navegador…", "saved": "Guardado localmente", "language": "Idioma", "privacy": "Local-first: tus datos, notas y preferencia de idioma viven solo en este navegador (localStorage). Sin cuenta, sin rastreo, nada se envía a ningún sitio.", "hub": "Centro de la familia"}}, "name": {"en": "Focus Mode with Fewer Distractions", "pt": "Modo Foco com Redução de Distrações", "es": "Modo Enfoque con Menos Distracciones"}, "tagline": {"en": "One task, big text, a calm timer — nothing else.", "pt": "Uma tarefa, texto grande, um timer calmo — nada mais.", "es": "Una tarea, texto grande, un temporizador tranquilo — nada más."}, "group": {"en": "Accessibility", "pt": "Acessibilidade", "es": "Accesibilidad"}, "tips": {"en": ["Contrast is measurable — check it, do not guess.", "Descriptions help when they say what matters in the image.", "Fewer distractions is an accessibility feature too."], "pt": ["Contraste é mensurável — confira, não adivinhe.", "Descrições ajudam quando dizem o que importa na imagem.", "Menos distrações também é recurso de acessibilidade."], "es": ["El contraste es medible — compruébalo, no adivines.", "Las descripciones ayudan cuando dicen lo que importa en la imagen.", "Menos distracciones también es una función de accesibilidad."]}, "toolTitle": {"en": "Focus Mode", "pt": "Modo foco", "es": "Modo enfoque"}, "toolDesc": {"en": "One task in large text, a focus timer, and a parking lot for distractions to deal with later.", "pt": "Uma tarefa em texto grande, timer de foco e uma lista para estacionar distrações para depois.", "es": "Una tarea en texto grande, temporizador de enfoque y una lista para aparcar distracciones para después."}, "toolJs": "\nconst STR={\nen:{task:\"Current task\",taskPh:\"What is the one thing now?\",minutes:\"Focus minutes\",start:\"Start\",pause:\"Pause\",reset:\"Reset timer\",doneBtn:\"Complete task\",timeUp:\"Time is up. Take a breath and decide the next step.\",distraction:\"Distraction popped up? Park it here\",distPh:\"e.g. check that message later\",park:\"Park it\",parked:\"Parked for later\",emptyParked:\"Nothing parked. Good.\",release:\"Release\",sessions:\"Sessions completed today\",noSessions:\"No sessions yet today.\",clearDay:\"Clear today\",focusOn:\"Focusing on\",setTask:\"Write your one task above, then start the timer.\"},\npt:{task:\"Tarefa atual\",taskPh:\"Qual é a única coisa agora?\",minutes:\"Minutos de foco\",start:\"Iniciar\",pause:\"Pausar\",reset:\"Zerar timer\",doneBtn:\"Concluir tarefa\",timeUp:\"O tempo acabou. Respire e decida o próximo passo.\",distraction:\"Surgiu uma distração? Estacione aqui\",distPh:\"ex.: ver aquela mensagem depois\",park:\"Estacionar\",parked:\"Estacionado para depois\",emptyParked:\"Nada estacionado. Ótimo.\",release:\"Liberar\",sessions:\"Sessões concluídas hoje\",noSessions:\"Nenhuma sessão ainda hoje.\",clearDay:\"Limpar hoje\",focusOn:\"Focando em\",setTask:\"Escreva sua única tarefa acima e inicie o timer.\"},\nes:{task:\"Tarea actual\",taskPh:\"¿Cuál es la única cosa ahora?\",minutes:\"Minutos de enfoque\",start:\"Iniciar\",pause:\"Pausar\",reset:\"Reiniciar temporizador\",doneBtn:\"Completar tarea\",timeUp:\"Se acabó el tiempo. Respire y decida el siguiente paso.\",distraction:\"¿Surgió una distracción? Apárquela aquí\",distPh:\"ej.: revisar ese mensaje después\",park:\"Aparcar\",parked:\"Aparcado para después\",emptyParked:\"Nada aparcado. Bien.\",release:\"Liberar\",sessions:\"Sesiones completadas hoy\",noSessions:\"Aún no hay sesiones hoy.\",clearDay:\"Limpiar hoy\",focusOn:\"Enfocando en\",setTask:\"Escriba su única tarea arriba e inicie el temporizador.\"}};\nconst s=STR[lang]||STR.en;\nconst esc=x=>String(x).replace(/[&<>\"']/g,c=>({\"&\":\"&amp;\",\"<\":\"&lt;\",\">\":\"&gt;\",'\"':\"&quot;\",\"'\":\"&#39;\"}[c]));\nconst today=new Date().toISOString().slice(0,10);\nlet state={task:\"\",minutes:25,parked:[],sessions:{}};\ntry{const v=JSON.parse(localStorage.getItem(NS+\"state\")||\"null\");if(v)state=Object.assign(state,v);}catch(e){}\nif(!Array.isArray(state.parked))state.parked=[];\nif(!state.sessions||typeof state.sessions!==\"object\")state.sessions={};\nel.innerHTML='<label>'+esc(s.task)+'<br><input id=\"task\" style=\"width:100%\" placeholder=\"'+esc(s.taskPh)+'\"><\/label>'\n+'<div class=\"card\" style=\"text-align:center;padding:1.4em;margin:.6em 0\"><div id=\"bigTask\" class=\"big\"><\/div><div id=\"clock\" class=\"mono\" style=\"font-size:2.4em\"><\/div><div class=\"bar\"><span id=\"barFill\" style=\"display:block;height:100%\"><\/span><\/div><p id=\"status\" aria-live=\"polite\"><\/p><\/div>'\n+'<div class=\"row\"><label>'+esc(s.minutes)+' <input id=\"minutes\" type=\"number\" min=\"1\" max=\"180\" step=\"1\" size=\"4\"><\/label>'\n+'<button type=\"button\" id=\"start\">'+esc(s.start)+'<\/button><button type=\"button\" class=\"ghost\" id=\"pause\">'+esc(s.pause)+'<\/button><button type=\"button\" class=\"ghost\" id=\"reset\">'+esc(s.reset)+'<\/button><button type=\"button\" id=\"done\">'+esc(s.doneBtn)+\"<\/button><\/div>\"\n+'<div class=\"row\"><label style=\"flex:1\">'+esc(s.distraction)+'<br><input id=\"dist\" style=\"width:100%\" placeholder=\"'+esc(s.distPh)+'\"><\/label><button type=\"button\" id=\"park\">'+esc(s.park)+\"<\/button><\/div>\"\n+'<h3>'+esc(s.parked)+'<\/h3><div id=\"parkedList\"><\/div>'\n+'<h3>'+esc(s.sessions)+'<\/h3><div id=\"sessionList\"><\/div>'\n+'<button type=\"button\" class=\"ghost\" id=\"clearDay\">'+esc(s.clearDay)+\"<\/button>\";\nconst $=id=>el.querySelector(\"#\"+id);\nlet total=state.minutes*60,left=total,timer=null;\nfunction save(){try{localStorage.setItem(NS+\"state\",JSON.stringify(state));}catch(e){}}\nfunction fmt(sec){const m=Math.floor(sec/60),ss=sec%60;return String(m).padStart(2,\"0\")+\":\"+String(ss).padStart(2,\"0\");}\nfunction renderClock(){\n  $(\"clock\").textContent=fmt(Math.max(0,left));\n  $(\"barFill\").style.width=(total?Math.round(100*(1-left/total)):0)+\"%\";\n  $(\"bigTask\").textContent=state.task||s.setTask;\n}\nfunction renderLists(){\n  $(\"parkedList\").innerHTML=state.parked.length?'<ul class=\"clean\">'+state.parked.map((p,i)=>\"<li class='row'>\"+esc(p)+' <button type=\"button\" class=\"ghost\" data-rel=\"'+i+'\">'+esc(s.release)+\"<\/button><\/li>\").join(\"\")+\"<\/ul>\":\"<p>\"+esc(s.emptyParked)+\"<\/p>\";\n  el.querySelectorAll(\"[data-rel]\").forEach(b=>b.addEventListener(\"click\",()=>{state.parked.splice(parseInt(b.getAttribute(\"data-rel\"),10),1);save();renderLists();}));\n  const list=state.sessions[today]||[];\n  $(\"sessionList\").innerHTML=list.length?'<ul class=\"clean\">'+list.map(x=>\"<li>✓ \"+esc(x.task)+\" <span class='mono'>(\"+esc(x.at)+\", \"+x.minutes+\" min)<\/span><\/li>\").join(\"\")+\"<\/ul>\":\"<p>\"+esc(s.noSessions)+\"<\/p>\";\n}\nfunction stopTimer(){if(timer){clearInterval(timer);timer=null;}}\n$(\"task\").value=state.task;$(\"minutes\").value=state.minutes;\n$(\"task\").addEventListener(\"input\",e=>{state.task=e.target.value;save();renderClock();});\n$(\"minutes\").addEventListener(\"change\",e=>{\n  let m=parseInt(e.target.value,10);if(isNaN(m)||m<1)m=25;if(m>180)m=180;\n  state.minutes=m;e.target.value=m;total=m*60;left=total;stopTimer();save();renderClock();\n});\n$(\"start\").addEventListener(\"click\",()=>{\n  if(timer)return;\n  if(left<=0)left=total;\n  $(\"status\").textContent=state.task?s.focusOn+\": \"+state.task:\"\";\n  timer=setInterval(()=>{left--;renderClock();if(left<=0){stopTimer();$(\"status\").textContent=s.timeUp;}},1000);\n});\n$(\"pause\").addEventListener(\"click\",stopTimer);\n$(\"reset\").addEventListener(\"click\",()=>{stopTimer();left=total;$(\"status\").textContent=\"\";renderClock();});\n$(\"done\").addEventListener(\"click\",()=>{\n  stopTimer();\n  if(!state.sessions[today])state.sessions[today]=[];\n  state.sessions[today].push({task:state.task||\"—\",at:new Date().toTimeString().slice(0,5),minutes:state.minutes});\n  state.task=\"\";$(\"task\").value=\"\";left=total;$(\"status\").textContent=\"\";\n  save();renderClock();renderLists();\n});\nfunction park(){\n  const v=$(\"dist\").value.trim();if(!v)return;\n  state.parked.push(v);$(\"dist\").value=\"\";save();renderLists();\n}\n$(\"park\").addEventListener(\"click\",park);\n$(\"dist\").addEventListener(\"keydown\",e=>{if(e.key===\"Enter\"){e.preventDefault();park();}});\n$(\"clearDay\").addEventListener(\"click\",()=>{state.sessions[today]=[];state.parked=[];save();renderLists();});\nrenderClock();renderLists();\n"}</script>
+<script>
+const DATA=JSON.parse(document.getElementById("agent-data").textContent);
+const NS=DATA.repo+":";
+let lang=localStorage.getItem(NS+"lang")||"en"; if(!DATA.ui[lang])lang="en";
+const $=s=>document.querySelector(s);
+function render(){
+ const t=DATA.ui[lang];document.documentElement.lang={en:"en",pt:"pt-BR",es:"es"}[lang];
+ document.title=`ARA ${DATA.num} · ${DATA.name[lang]}`;
+ $("#agentName").textContent=DATA.name[lang];
+ $("#groupName").textContent=DATA.group[lang];
+ $("#tagline").textContent=DATA.tagline[lang];
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang?"true":"false"));
+ $("#toolTitle").textContent=t.tool+" · "+DATA.toolTitle[lang];$("#toolDesc").textContent=DATA.toolDesc[lang];
+ $("#tipsTitle").textContent=t.tips;
+ $("#tips").innerHTML=DATA.tips[lang].map(x=>`<li>${x}</li>`).join("");
+ $("#notesTitle").textContent=t.notes;$("#notes").placeholder=t.notesPh;$("#privacy").textContent=t.privacy;
+ $("#hubLink").textContent=t.hub+" · ARA 3199";
+ const el=$("#tool");el.innerHTML="";(new Function("el","t","lang","NS",DATA.toolJs))(el,t,lang,NS);
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem(NS+"lang",lang);render();});
+const notes=$("#notes");notes.value=localStorage.getItem(NS+"notes")||"";
+notes.addEventListener("input",()=>{localStorage.setItem(NS+"notes",notes.value);$("#saved").textContent=DATA.ui[lang].saved+" ✓";});
+render();
+</script>
+</body>
+</html>
